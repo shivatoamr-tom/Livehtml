@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Live HTML Editor</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    display: flex;
+    height: 100vh;
+    background: #f4f6f8;
+  }
+  #editor-container, #preview-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  #editor-container {
+    border-right: 2px solid #ddd;
+  }
+  h2 {
+    margin: 10px;
+    font-weight: normal;
+    color: #333;
+  }
+  #editor {
+    flex-grow: 1;
+    margin: 10px;
+    padding: 10px;
+    font-family: monospace;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    background: white;
+    resize: none;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+  }
+  #preview {
+    flex-grow: 1;
+    margin: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    background: white;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+  }
+</style>
+</head>
+<body>
+
+<div id="editor-container">
+  <h2>HTML Editor</h2>
+  <textarea id="editor" spellcheck="false"><!DOCTYPE html>
+<html>
+<head>
+  <title>My Project</title>
+</head>
+<body>
+  <h1>Hello, HTML Editor!</h1>
+  <p>Write your HTML code here.</p>
+</body>
+</html></textarea>
+</div>
+
+<div id="preview-container">
+  <h2>Live Preview</h2>
+  <iframe id="preview"></iframe>
+</div>
+
+<script>
+  const editor = document.getElementById('editor');
+  const preview = document.getElementById('preview');
+
+  function updatePreview() {
+    const code = editor.value;
+    preview.srcdoc = code;
+  }
+
+  editor.addEventListener('input', updatePreview);
+
+  // Initial preview load
+  updatePreview();
+</script>
+
+</body>
+</html>
